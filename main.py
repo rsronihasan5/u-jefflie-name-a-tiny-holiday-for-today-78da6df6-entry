@@ -48,6 +48,10 @@ def write_entry():
     if written != data:
         print("gate: written bytes differ from entry", file=sys.stderr)
         return 1
+    # Re-validate what actually landed on disk, decoded as UTF-8.
+    if gate_errors(written.decode("utf-8")):
+        print("gate: written entry fails the gate", file=sys.stderr)
+        return 1
     return 0
 
 
